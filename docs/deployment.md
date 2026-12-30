@@ -57,13 +57,15 @@ Formal COCO checks require `118,287` training images, `5,000` validation images,
 
 ### KITTI Object Detection (7 Classes)
 
-First unpack or import the release assets (ensuring `trained7.pt`, `random_matched7.pt`, `kitti_teacher7.pt`, and `manifest.json` exist under `assets/`). Pre-converted 7-class YOLO datasets go under `images/{train,val}` and `labels/{train,val}`. When converting from raw KITTI `training/{image_2,label_2}`, pass the original `train.txt` and `val.txt` 6-digit ID split files explicitly—arbitrary re-splitting does not preserve paper splits:
+First unpack or import the release assets (ensuring `trained7.pt`, `random_matched7.pt`, `kitti_teacher7.pt`, and `manifest.json` exist under `assets/`). Pre-converted 7-class YOLO datasets go under `images/{train,val}` and `labels/{train,val}`. When converting from raw KITTI `training/{image_2,label_2}`, the repository bundles the exact 5,984-image `train.txt` and 1,497-image `val.txt` ID lists under [`configs/datasets/splits/`](../configs/datasets/splits/) so `fppi prepare --dataset KITTI --source /data/raw-kitti` uses the manuscript splits by default (override with `--splits /path/to/splits` if needed):
 
 ```bash
 # Existing 7-class YOLO directory
 fppi prepare --dataset KITTI
-# Or raw KITTI object/training data + original splits
-fppi prepare --dataset KITTI --source /data/raw-kitti --splits /data/original-splits
+# Or raw KITTI object/training data (uses bundled configs/datasets/splits by default)
+fppi prepare --dataset KITTI --source /data/raw-kitti
+# Optional custom splits override
+fppi prepare --dataset KITTI --source /data/raw-kitti --splits /path/to/splits
 
 fppi check --suite KITTI_PAPER --assets-only
 fppi check --suite KITTI_PAPER

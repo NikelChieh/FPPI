@@ -105,3 +105,15 @@ def test_explicit_splits_and_restricted_unzip(tmp_path):
     (dest/"train2017/000000000123.jpg").write_bytes(b"change")
     with pytest.raises(ValueError):
         unpack_coco(tmp_path,dest)
+
+
+def test_bundled_kitti_splits_match_protocol():
+    splits = ROOT / "configs/datasets/splits"
+    tr = split_ids(splits / "train.txt")
+    va = split_ids(splits / "val.txt")
+    assert len(tr) == 5984 and len(va) == 1497
+    assert not (set(tr) & set(va))
+    assert set(tr) | set(va) == {f"{i:06d}" for i in range(7481)}
+    streams = read(ROOT / "configs/protocols/kitti_streams.json")["seeds"]
+    stream_ids = {Path(p).stem for s in streams.values() for b in s["S2"] for p in b["image_paths"]}
+    assert stream_ids <= set(tr)

@@ -11,6 +11,7 @@ from . import ROOT, atomic, read, sha, digest
 COUNTS = {"train": 5984, "val": 1497}
 CLASSES = ("Car", "Van", "Truck", "Pedestrian", "Person_sitting", "Cyclist", "Tram")
 INSTANCES = {"train": [22853,2344,867,3571,183,1319,416], "val": [5889,570,227,916,39,308,95]}
+DEFAULT_KITTI_SPLITS = ROOT / "configs/datasets/splits"
 
 
 def _publish(source, target):
@@ -169,10 +170,8 @@ def prepare(cfg, dataset, source=None, splits=None):
             unpack_coco(source, root)
         fingerprint = inspect_coco(root)
     else:
-        if source and not splits:
-            raise ValueError("KITTI raw conversion requires --splits with train.txt and val.txt")
         if source:
-            convert_kitti(source, root, splits)
+            convert_kitti(source, root, splits or DEFAULT_KITTI_SPLITS)
         yml = root/"fppi_kitti.yaml"
         import yaml
         spec = yaml.safe_load((ROOT/"configs/datasets/kitti.yaml").read_text(encoding="utf-8"))

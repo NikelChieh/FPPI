@@ -28,7 +28,7 @@ Across all suites there are **186 unique planned job nodes**, preserving the 75-
 | Random frozen / restore | `C_default` (`random7_default_bn`) | `C_default` | Fixed default random params & BN stats | Restore original teacher path, GT |
 | GT+KD init. | `gt_kd7` | — | Supervised GT + output matching | Retain path, GT |
 | GT-only init. | `gt_gt7` | — | Supervised GT pre-alignment | Retain path, GT |
-| Direct KD | `direct` | — | Skipped | Online direct feature distillation, GT+KD |
+| Direct KD | `direct` | — | Skipped | Online direct-output distillation, GT+KD |
 | Cross-head KD | `cross` | — | Skipped | Online cross-head distillation, GT+KD |
 
 Historical matched-BN random frozen controls (`random7_matched_bn` on KITTI and `C` on COCO) are kept as separate arms for controlled comparison rather than overwriting `C_default`. Comparing `B` vs. `C_default` evaluates full prediction-path reuse (weights + BN statistics), while comparing `C` vs. `C_default` isolates BN running statistics given identical random path weights.

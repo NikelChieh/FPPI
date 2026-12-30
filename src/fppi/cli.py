@@ -33,7 +33,7 @@ def parser():
     q = cmds.add_parser("prepare")
     q.add_argument("--dataset",required=True,choices=["COCO","KITTI"],type=str.upper)
     q.add_argument("--source", type=Path,help="local directory with COCO archives or KITTI raw object data")
-    q.add_argument("--splits", type=Path,help="KITTI train.txt and val.txt directory")
+    q.add_argument("--splits", type=Path,help="KITTI train.txt and val.txt directory (default: configs/datasets/splits)")
     q = cmds.add_parser("calibrate",help="one real-size COCO batch for resource measurement")
     q.add_argument("--gpu")
     q.add_argument("--arch",required=True,choices=("effv2","mbv2"))

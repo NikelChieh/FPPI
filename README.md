@@ -1,8 +1,8 @@
-# FPPI: Frozen Prediction-Path Initialization for Cross-Backbone Object Detection
+# FPPI: Frozen Prediction-Path Initialization for Early Adaptation of Heterogeneous Object Detectors
 
 [![License: AGPL-3.0](https://img.shields.io/badge/License-AGPL--3.0-blue.svg)](LICENSE)
 
-Official codebase and archival reproduction suite for **Frozen Prediction-Path Initialization (FPPI)**, covering the 7-class KITTI main cohort, COCO 2017 cross-dataset ablation (`A`, `B`, `C`, `C_default`, `D`, `E`), partial backbone pretraining injections (`P3`, `P4`), and exact verification of the published tables and figures.
+Official codebase and archival reproduction suite for **Frozen Prediction-Path Initialization (FPPI)**, covering the 7-class KITTI main cohort, COCO 2017 cross-dataset ablation (`A`, `B`, `C`, `C_default`, `D`, `E`), partial backbone pretraining injections (`P3`, `P4`), and exact verification of the tables and figures reported in the manuscript.
 
 ---
 
@@ -42,7 +42,7 @@ python -m fppi plan --suite KITTI_PAPER
 python -m fppi reproduce --figures --out outputs/paper-check
 ```
 
-This checks all 54 KITTI supervised CSV logs (2,700 epochs) and 15 sanitized COCO Seed-1 JSON logs against the exact published baselines for **Tables 3, 4, 5, S2**, paired contrasts **S1–S3**, and renders **Figures 6–9** in PNG, PDF, and SVG formats.
+This checks all 54 KITTI supervised CSV logs (2,700 epochs) and 15 sanitized COCO Seed-1 JSON logs against the exact baselines reported in the manuscript for **Tables 3, 4, 5, S2**, paired contrasts **S1–S3**, and renders **Figures 6–9** in PNG, PDF, and SVG formats.
 
 ### 2. Fetch and Verify Model Assets (Optional / Required for Training)
 
@@ -100,7 +100,7 @@ If you use this codebase or benchmark artifacts in your research, please cite vi
 ```bibtex
 @software{ni2026fppi,
   author  = {Ni, Kaijie and Liu, Jingxian and Ding, Siran and Deng, Junyi},
-  title   = {FPPI: Frozen Prediction-Path Initialization for Cross-Backbone Object Detection},
+  title   = {FPPI: Frozen Prediction-Path Initialization for Early Adaptation of Heterogeneous Object Detectors},
   version = {1.0.0},
   url     = {https://github.com/NikelChieh/FPPI}
 }

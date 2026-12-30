@@ -9,7 +9,7 @@ from fppi.reporting.paper import compare
 
 
 class PaperTests(unittest.TestCase):
-    def test_logs_match_published_tables_and_all_figure_points(self):
+    def test_logs_match_manuscript_tables_and_all_figure_points(self):
         with tempfile.TemporaryDirectory() as folder:
             out = Path(folder)
             result = reproduce(out)

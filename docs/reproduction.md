@@ -1,6 +1,6 @@
 # Paper Reproduction and Run Summarization
 
-## Reproducing Published KITTI and COCO Results
+## Reproducing KITTI and COCO Results Reported in the Manuscript
 
 From the repository root, run either the CSV/table verification only (Python stdlib) or full reproduction including vector and raster figures (adds `numpy`, `matplotlib`, `fonttools`):
 
