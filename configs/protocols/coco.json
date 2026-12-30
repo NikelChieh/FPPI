@@ -1,0 +1,15 @@
+{
+  "dataset": "COCO2017",
+  "classes": 80,
+  "images": {"train2017": 118287, "val2017": 5000},
+  "annotation_sha256": {
+    "train2017": "610fce4944abdeb15354cc765333805529359d12d88f2f711393ca586901d01d",
+    "val2017": "e8c7f7908f1d7278341fae127d0da654f102f11bd7b21d8aeefa635b8c810b6f"
+  },
+  "initialization_seed": 1729,
+  "loader_seed_base": 6148914691236517205,
+  "epoch_stride": 1000003,
+  "batch": 16,
+  "imgsz": 640,
+  "labels": {"A": "warm-start", "B": "FPPI", "C": "random trained-BN", "C_default": "random default-BN", "DE": "joint S1", "D": "restore", "E": "retain"}
+}

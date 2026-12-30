@@ -1,0 +1,23 @@
+{
+  "ap": 0.3733458296398079,
+  "ap50": 0.5254900141115364,
+  "ap75": 0.4054062070457834,
+  "threshold": 0.2800093722298559,
+  "seconds": 681.102092569985,
+  "teacher_sha256": "f59b3d833e2ff32e194b5bb8e08d211dc7c5bdf144b90d2c8412c47ccfc83b36",
+  "peak_reserved_bytes": 620756992,
+  "peak_allocated_bytes": 444394496,
+  "generation": "d85bed660b66ed6ffb709715c9c0057d425c6e32791c9ec0b79246fa53881522",
+  "job": {
+    "id": "COCO_teacher",
+    "priority": "teacher",
+    "arch": "yolov8n",
+    "source": "teacher",
+    "seed": 0,
+    "arm": "T",
+    "stage": "eval",
+    "depends": "",
+    "epochs": 0,
+    "dataset": "COCO"
+  }
+}

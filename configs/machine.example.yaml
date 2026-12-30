@@ -1,0 +1,10 @@
+# Relative paths are resolved from the project root, even when called elsewhere.
+coco_root: datasets/coco
+kitti_root: datasets/kitti
+work: runs
+gpu: auto
+min_disk_gib: 6
+min_ram_gib: 8
+min_vram_mib: 23800
+# Optional directory containing audited S1_seed1_ep1.json, S2_seed1_ep1.json etc.
+coco_references: ""

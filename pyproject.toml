@@ -1,0 +1,37 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "fppi-research"
+version = "1.0.0"
+requires-python = ">=3.10"
+description = "FPPI: Frozen Prediction-Path Initialization for Early Adaptation of Heterogeneous Object Detectors"
+readme = "README.md"
+license = { file = "LICENSE" }
+authors = [
+  { name = "Kaijie Ni" },
+  { name = "Jingxian Liu" },
+  { name = "Siran Ding" },
+  { name = "Junyi Deng" },
+]
+keywords = ["object-detection", "transfer-learning", "backbone-replacement", "knowledge-distillation", "kitti", "coco"]
+
+[project.urls]
+Repository = "https://github.com/NikelChieh/FPPI"
+Issues = "https://github.com/NikelChieh/FPPI/issues"
+
+[project.scripts]
+fppi = "fppi.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src", "third_party/ultralytics_fppi"]
+include = ["fppi", "fppi.*", "ultralytics", "ultralytics.*"]
+namespaces = false
+
+[tool.setuptools.package-data]
+ultralytics = ["**/*.yaml", "**/*.yml", "**/*.json", "**/*.txt", "**/*.html"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"

@@ -1,0 +1,300 @@
+{
+  "protocol_id": "kitti7_v3_paper_default_bn",
+  "source_protocol_id": "method_controls_2026-10-21_v3_seven_class_controls",
+  "randomness": {
+    "loader_seed_base": 6148914691236517205,
+    "train_seed_rule": "loader_seed_base + seed - 1; all train loader workers derive from this generator",
+    "phase1_input_audit_batches": 3,
+    "phase2_input_audit_batches": 3,
+    "shared_start_within_architecture": true,
+    "independent_axis": "data order and augmentation, conditional on a fixed paired backbone start"
+  },
+  "teacher_backbone_layers": 10,
+  "teacher_interface": [
+    4,
+    6,
+    9
+  ],
+  "seeds": [
+    1,
+    2,
+    3
+  ],
+  "initialization_seed": 1729,
+  "architectures": {
+    "effv2": {
+      "yaml": "ultralytics/cfg/models/custom/effv2-yolo.yaml",
+      "backbone_layers": 8,
+      "interface": [
+        3,
+        4,
+        7
+      ]
+    },
+    "mbv2": {
+      "yaml": "ultralytics/cfg/models/custom/mbv2-yolo.yaml",
+      "backbone_layers": 8,
+      "interface": [
+        3,
+        4,
+        7
+      ]
+    }
+  },
+  "phase1": {
+    "epochs": 30,
+    "batch": 16,
+    "imgsz": 640,
+    "workers": 8,
+    "lr": 0.001,
+    "weight_decay": 0.0001,
+    "pct_start": 0.1,
+    "clip_grad_norm": 10.0,
+    "amp": false,
+    "lambda_cls": 1.0,
+    "lambda_box": 1.0,
+    "box": 7.5,
+    "cls": 0.5,
+    "dfl": 1.5,
+    "lambda_gt": 1.0,
+    "lambda_kd": 1.0
+  },
+  "phase2": {
+    "epochs": 50,
+    "batch": 16,
+    "imgsz": 640,
+    "workers": 8,
+    "optimizer": "auto",
+    "lr0": 0.01,
+    "lrf": 0.01,
+    "weight_decay": 0.0005,
+    "warmup_epochs": 3.0,
+    "warmup_momentum": 0.8,
+    "warmup_bias_lr": 0.1,
+    "momentum": 0.937,
+    "nbs": 64,
+    "amp": false,
+    "deterministic": true,
+    "cos_lr": false,
+    "close_mosaic": 10,
+    "patience": 50,
+    "pretrained": false,
+    "resume": false,
+    "cache": false,
+    "fraction": 1.0,
+    "rect": false,
+    "multi_scale": false,
+    "box": 7.5,
+    "cls": 0.5,
+    "dfl": 1.5,
+    "hsv_h": 0.015,
+    "hsv_s": 0.7,
+    "hsv_v": 0.4,
+    "degrees": 0.0,
+    "translate": 0.1,
+    "scale": 0.5,
+    "shear": 0.0,
+    "perspective": 0.0,
+    "flipud": 0.0,
+    "fliplr": 0.5,
+    "bgr": 0.0,
+    "mosaic": 1.0,
+    "mixup": 0.0,
+    "cutmix": 0.0,
+    "copy_paste": 0.0,
+    "plots": true,
+    "val": true,
+    "save": true,
+    "save_period": -1
+  },
+  "arms": {
+    "frozen7_keep": {
+      "tier": "core",
+      "architectures": [
+        "effv2",
+        "mbv2"
+      ],
+      "start": "trained7",
+      "scope": "backbone",
+      "path_bn": "fixed",
+      "objective": "output",
+      "weighting": "confidence",
+      "entry": "native_keep"
+    },
+    "warm7_keep": {
+      "tier": "core",
+      "architectures": [
+        "effv2",
+        "mbv2"
+      ],
+      "start": "trained7",
+      "phase1_epochs": 0,
+      "scope": "backbone",
+      "path_bn": "fixed",
+      "objective": "output",
+      "weighting": "confidence",
+      "entry": "native_keep"
+    },
+    "joint7_update": {
+      "tier": "core",
+      "start": "trained7",
+      "scope": "all",
+      "path_bn": "fixed",
+      "objective": "output",
+      "weighting": "confidence",
+      "entry": "native_keep"
+    },
+    "joint7_common_keep": {
+      "tier": "core",
+      "phase1_ref": "joint7_update",
+      "start": "trained7",
+      "scope": "all",
+      "path_bn": "fixed",
+      "objective": "output",
+      "weighting": "confidence",
+      "entry": "common_keep"
+    },
+    "random7_matched_bn": {
+      "tier": "core",
+      "start": "random_matched7",
+      "scope": "backbone",
+      "path_bn": "fixed",
+      "objective": "output",
+      "weighting": "confidence",
+      "entry": "common_keep"
+    },
+    "gt_kd7": {
+      "tier": "core",
+      "architectures": [
+        "effv2",
+        "mbv2"
+      ],
+      "start": "trained7",
+      "scope": "all",
+      "path_bn": "adaptive",
+      "objective": "gt_kd",
+      "weighting": "confidence",
+      "entry": "native_keep"
+    },
+    "gt_gt7": {
+      "tier": "core",
+      "architectures": [
+        "effv2",
+        "mbv2"
+      ],
+      "start": "trained7",
+      "scope": "all",
+      "path_bn": "adaptive",
+      "objective": "gt",
+      "weighting": "confidence",
+      "entry": "native_keep"
+    },
+    "C_default": {
+      "tier": "core",
+      "start": "random7_default_bn",
+      "scope": "backbone",
+      "path_bn": "fixed",
+      "objective": "output",
+      "weighting": "confidence",
+      "entry": "common_keep"
+    },
+    "direct": {
+      "tier": "core",
+      "architectures": [
+        "effv2",
+        "mbv2"
+      ],
+      "start": "trained7",
+      "phase1_epochs": 0,
+      "scope": "backbone",
+      "path_bn": "fixed",
+      "objective": "output",
+      "weighting": "confidence",
+      "entry": "native_keep",
+      "online_kd": "direct",
+      "lambda_cls": 1.0,
+      "lambda_box": 1.0
+    },
+    "cross": {
+      "tier": "core",
+      "architectures": [
+        "effv2",
+        "mbv2"
+      ],
+      "start": "trained7",
+      "phase1_epochs": 0,
+      "scope": "backbone",
+      "path_bn": "fixed",
+      "objective": "output",
+      "weighting": "confidence",
+      "entry": "native_keep",
+      "online_kd": "cross",
+      "lambda_cls": 1.0,
+      "lambda_box": 1.0
+    }
+  },
+  "metrics": {
+    "primary": "paired_delta_AULC_1_10_trapezoid_div_9",
+    "secondary": [
+      "mean_curve_E2A_0.50",
+      "mean_curve_E2A_0.55",
+      "mAP_epoch_1",
+      "mAP_epoch_10",
+      "mAP_epoch_50"
+    ],
+    "cost": [
+      "phase1_optimizer_steps",
+      "phase1_seconds",
+      "phase2_seconds",
+      "peak_cuda_memory_bytes"
+    ],
+    "no_significance_claim_from_three_seeds": true
+  },
+  "primary_pairs": [
+    [
+      "frozen7_keep",
+      "warm7_keep"
+    ],
+    [
+      "frozen7_keep",
+      "joint7_common_keep"
+    ],
+    [
+      "frozen7_keep",
+      "C_default"
+    ],
+    [
+      "joint7_common_keep",
+      "joint7_update"
+    ],
+    [
+      "frozen7_keep",
+      "gt_kd7"
+    ],
+    [
+      "frozen7_keep",
+      "gt_gt7"
+    ],
+    [
+      "gt_kd7",
+      "gt_gt7"
+    ],
+    [
+      "frozen7_keep",
+      "direct"
+    ],
+    [
+      "frozen7_keep",
+      "cross"
+    ]
+  ],
+  "historical_only": [
+    "random7_matched_bn"
+  ],
+  "source_sha256": {
+    "v3_protocol": "55fe67c7da7b16a0e59708751cdc0e45606bb31fc91499d2b5363c8e17f9013d",
+    "mbv2_gt_protocol": "7e4eae3f8408ba8590f3cf4dd13c77ac04e261764e85b82d15eb90c2f2da18df",
+    "online_kd": "e07d9948ef974ae553400a80659ee8e988c9063489dfcfe562e6b33a922331ce",
+    "default_bn": "547d262fdf99fe18e34080eadc0117b65a4b6b2e3fcb3d433ef484056fc5b351"
+  }
+}

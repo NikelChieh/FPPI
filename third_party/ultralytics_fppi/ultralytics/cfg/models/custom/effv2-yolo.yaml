@@ -1,0 +1,32 @@
+# effv2-yolo.yaml - EfficientNetV2-S Backbone + YOLOv8 PAN-FPN Neck and Detect Head
+# Interface channels at P3/P4/P5 (64/128/256) match YOLOv8n (width=0.25) without adapters.
+
+nc: 8
+
+depth_multiple: 1.0
+width_multiple: 1.0
+
+backbone:
+  - [-1, 1, Conv,            [24, 3, 2]]               # 0-P1/2  (3->24ch)
+  - [-1, 1, FusedMBConvStage, [24,  1, 1, 2]]          # 1       (24->24ch)
+  - [-1, 1, FusedMBConvStage, [48,  4, 2, 4]]          # 2-P2/4  (24->48ch)
+  - [-1, 1, FusedMBConvStage, [64,  4, 2, 4]]          # 3-P3/8  (48->64ch)
+  - [-1, 1, MBConvStage,      [128, 4, 2, 6, 0.25]]    # 4-P4/16 (64->128ch)
+  - [-1, 1, MBConvStage,      [160, 6, 1, 9, 0.25]]    # 5       (128->160ch)
+  - [-1, 1, MBConvStage,      [256, 6, 2, 15, 0.25]]   # 6-P5/32 (160->256ch)
+  - [-1, 1, SPPF,             [256, 5]]                # 7-P5/32 (256->256ch)
+
+head:
+  - [-1,    1, nn.Upsample, [None, 2, "nearest"]]      # 8  (256ch, /16)
+  - [[-1, 4], 1, Concat,    [1]]                       # 9  (256+128=384ch, /16)
+  - [-1,    1, C2f,         [128]]                     # 10 (128ch, /16)
+  - [-1,    1, nn.Upsample, [None, 2, "nearest"]]      # 11 (128ch, /8)
+  - [[-1, 3], 1, Concat,    [1]]                       # 12 (128+64=192ch, /8)
+  - [-1,    1, C2f,         [64]]                      # 13-P3' (64ch, /8)
+  - [-1,     1, Conv,    [64, 3, 2]]                   # 14 (64ch, /16)
+  - [[-1, 10], 1, Concat, [1]]                         # 15 (64+128=192ch, /16)
+  - [-1,     1, C2f,     [128]]                        # 16-P4' (128ch, /16)
+  - [-1,    1, Conv,    [128, 3, 2]]                   # 17 (128ch, /32)
+  - [[-1, 7], 1, Concat, [1]]                          # 18 (128+256=384ch, /32)
+  - [-1,    1, C2f,     [256]]                         # 19-P5' (256ch, /32)
+  - [[13, 16, 19], 1, Detect, [nc]]                    # 20

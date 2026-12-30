@@ -1,0 +1,13 @@
+{
+  "assets/partial/effv2_imagenet_partial.pth": "7fb2dcf8d7533a86b3dbe09868d0fb94d15e1ad66fd7420824ba9e282a16087d",
+  "assets/partial/mbv2_coco_partial.pth": "caaa4e220acd6260886ef7dccd53c0831682630d087526b4e223fe4d8729b325",
+  "assets/partial/mbv2_imagenet_partial.pth": "703c3d426b730ca177c6752c1e2f467bf5364330691111dbccec3605188f1273",
+  "assets/teachers/yolov8n.pt": "f59b3d833e2ff32e194b5bb8e08d211dc7c5bdf144b90d2c8412c47ccfc83b36",
+  "assets/teachers/kitti_teacher7.pt": "bfe4864f29d6dd2e245d554b43df0cd3aa64f5a86d106412b663e0cdd71c4e53",
+  "assets/starts/effv2/starts/random_matched7.pt": "c94af203013983f403f380ae54e5da06f2f71194ef8fcebc666fd931ba183099",
+  "assets/starts/effv2/starts/trained7.pt": "d2584464c41f76b6b3166cb2b720e80bb9cdc1d7ad3901596c10059bf01f7e53",
+  "assets/starts/mbv2/starts/random_matched7.pt": "e0c577812f888ce52894b2ad4f75b77dd10691bee3d5371f21586bb953599dbf",
+  "assets/starts/mbv2/starts/trained7.pt": "6bfc43880a2346737c94a633ecbb96a07a7250b6d2dbc7f7b85a3296418352ea",
+  "assets/starts/coco/effv2_random80.pt": "48bb2c60893b7b351dd9bc72b235045d84b14f77f2a49c5227df7fc471570749",
+  "assets/starts/coco/mbv2_random80.pt": "92d6135fdb2685894055c89ba4796e1999fa5629efe0a4299a2b47f28a93c06f"
+}

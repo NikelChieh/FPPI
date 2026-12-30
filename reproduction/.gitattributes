@@ -1,0 +1,4 @@
+reference/**/*.csv -text
+reference/*.csv -text
+coco/**/* -text
+coco/*.csv -text

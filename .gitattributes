@@ -1,0 +1,3 @@
+# Byte-pinned inputs and Python sources must survive a Windows/Linux round trip.
+* -text
+*.sh text eol=lf

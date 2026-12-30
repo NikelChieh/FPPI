@@ -1,0 +1,47 @@
+{
+  "protocol_id": "method_controls_2026-10-21_v3_seven_class_controls",
+  "p0_p4_sha256": "f6316e2e5e6374e4d66a1474d7998f45edf8846ab50f25eadadbc53595fa7f2d",
+  "historical_inputs": {
+    "local/assets/effv2_imagenet_partial.pth": "7fb2dcf8d7533a86b3dbe09868d0fb94d15e1ad66fd7420824ba9e282a16087d",
+    "local/assets/mbv2_coco_partial.pth": "caaa4e220acd6260886ef7dccd53c0831682630d087526b4e223fe4d8729b325",
+    "local/assets/mbv2_imagenet_partial.pth": "703c3d426b730ca177c6752c1e2f467bf5364330691111dbccec3605188f1273",
+    "local/reference/protocol.json": "55fe67c7da7b16a0e59708751cdc0e45606bb31fc91499d2b5363c8e17f9013d",
+    "local/reference/method_controls.py": "07a6b91ceb73d700a221d0c20afff7b44e36b4a48a5768262c3ae2a377862a21",
+    "local/reference/seeded_loader.py": "fd87765a7a489c22504edc3762fc83ac8402e9c23cd62683592f3c8e27bb43f2",
+    "repo/ultralytics/engine/trainer.py": "c73b28b95e945f6e7d593de7fe29fc1a85db9669a5af3c98a43e9f42dff3066d",
+    "repo/ultralytics/utils/torch_utils.py": "a3a28cba45ba83e99462b54c3c76f9aa47066d0224f1a30c9d5aceaec2682f54",
+    "repo/ultralytics/utils/nms.py": "cefd6b3b3305e9653c29d938d55ccd7f51f510cb7fbd91dc6c315b8379a7376a",
+    "repo/ultralytics/data/augment.py": "db2c9e2880014ea8087fbfeca54a8647ce3a91ac38d130e5965dfa098cfc6354",
+    "repo/ultralytics/data/dataset.py": "2f941882273f0757b5cdf7e0440e65a8a0dde4f42e30383a3d955df914d403b1",
+    "repo/ultralytics/data/base.py": "dac2668755540afc637ddbc401095d2bd3cb56cc3ea43563732a3c8022e56eea",
+    "repo/ultralytics/cfg/models/custom/effv2-yolo.yaml": "395c586b2327ba4d50d0fca8da1be5f274dbd570bc1a3d21618b18af5026693c",
+    "repo/ultralytics/cfg/models/custom/mbv2-yolo.yaml": "3ec9df542e36aa1e16445a38c7152191f3962b88427584e35f9d114183e2ffeb",
+    "repo/ultralytics/nn/modules/efficientnetv2.py": "2d1f0eee5b0c19ed959a2375829d3ab1a7592587d7e17cb4663198ed65b9a226",
+    "repo/ultralytics/nn/modules/mobilenetv2.py": "ec6286ee60f6f512cf453462e0da11f81b3c33234eaaf98a029480284b27285e",
+    "starts/effv2/starts/trained7.pt": "d2584464c41f76b6b3166cb2b720e80bb9cdc1d7ad3901596c10059bf01f7e53",
+    "starts/mbv2/starts/trained7.pt": "6bfc43880a2346737c94a633ecbb96a07a7250b6d2dbc7f7b85a3296418352ea",
+    "repo/runs/effv2_v8n_baseline/v8n_baseline/weights/best.pt": "194f485a8fcdb5ff8db251fdeb0226b5cbe2659115b643eff101d8a61d7d3d73",
+    "repo/datasets/kitti/kitti.yaml": "56d32c868d69691fd00ebe1b0a95533a932a3e91d2df0a443c334a6bd35df615"
+  },
+  "historical_upstream": {
+    "ultralytics/data/build.py": "f3aa674698850c7ae6fd9bf037d0d34a34f02d3f62b36b0efedc978aac9aed69",
+    "ultralytics/models/yolo/detect/train.py": "e710e5f0cfc3acaed2f2dc56e08a1171db6255acfe2efa0c32be954d6605b725",
+    "scripts/experiments/27_lpath/lpath_reconstruct.py": "0879af5f9188f074300e6b80ef37a8fa061a9ea7f217bb5f409a2866c8a3aef5",
+    "ultralytics/utils/loss.py": "475b82d342255d51c559cf08f27823b5f45fb948ffb13fd9c39f4e9582b09856",
+    "ultralytics/nn/tasks.py": "24dacdfd0cb53bd86fb2c3c76ea3d3aa0caf4bb7565d227e4c0ae4e45950fc7d"
+  },
+  "sources": {
+    "coco_train": "9a23984e4b2cb3daee5cb898f8b5972fb1117bfec6aa7f6e334a35a6a12e9991",
+    "coco_data": "8c278fe083d35cc296f28d0dd1b52e8dfc3d1c0940c5b7fdd7604b23db129bad",
+    "kitti_train": "6fd0b3c66fb06c3a8b3f8e4c28377b6c64de74d9e0e90b0aaeea4a28f9c25275",
+    "common": "8a916de074a92604aad733ed313a06fead6ed0bb0e9f79fd039cc1deafb1d7ce",
+    "gpu_guard": "7f6425a19ef651edfcbdd5e81939e99d3d59e5c83d6c320fac86a4b96f2d8b66",
+    "summarize": "ae6859daece476062aa0cf0f199cb25862ce1bdca2cdf701b301baad661253ac",
+    "launch": "11090a5e1d0090a586775e73d55d7877139001bdd1c982fc6951fe9e0d559daf",
+    "coco_default_s2": "35ae31d3f1ec0066f90bf682a538b96f7e76e6147485023f967f9216fdc8d6d2",
+    "coco_default_s1": "2b46542b1b1563a156cd7a8d7259119c6dbc5857da7e7ef30472b559e68a79ef",
+    "kitti_default": "547d262fdf99fe18e34080eadc0117b65a4b6b2e3fcb3d433ef484056fc5b351",
+    "online_kd": "e07d9948ef974ae553400a80659ee8e988c9063489dfcfe562e6b33a922331ce",
+    "mbv2_gt_init_protocol": "7e4eae3f8408ba8590f3cf4dd13c77ac04e261764e85b82d15eb90c2f2da18df"
+  }
+}

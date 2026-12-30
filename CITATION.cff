@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+title: "FPPI: Frozen Prediction-Path Initialization for Early Adaptation of Heterogeneous Object Detectors"
+message: "If you use this codebase or experimental benchmarks, please cite our work and upstream dependencies."
+type: software
+authors:
+  - family-names: Ni
+    given-names: Kaijie
+    affiliation: "Guangxi University of Science and Technology"
+  - family-names: Liu
+    given-names: Jingxian
+    affiliation: "Guangzhou Maritime University"
+    email: "ljx43031@buaa.edu.cn"
+  - family-names: Ding
+    given-names: Siran
+    affiliation: "Guangxi University of Science and Technology"
+  - family-names: Deng
+    given-names: Junyi
+    affiliation: "Guangxi University of Science and Technology; Beijing Jiaotong University"
+repository-code: "https://github.com/NikelChieh/FPPI"
+url: "https://github.com/NikelChieh/FPPI"
+license: AGPL-3.0
+version: 1.0.0
+date-released: "2026-12-30"
